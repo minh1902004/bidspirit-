@@ -1,0 +1,342 @@
+/* Nút like chi tiết sản phẩm */
+.btn-like-detail {
+    background: #fff;
+    color: #e74c3c;
+    border: 1.5px solid #e0e0e0;
+    min-width: 44px;
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 50px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #2222;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    outline: none;
+}
+
+.btn-like-detail:hover:not(:disabled) {
+    background: #ffeaea;
+    color: #c0392b;
+    border: 1.5px solid #e74c3c;
+}
+
+.btn-like-detail:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: #fff;
+    color: #e74c3c;
+    border: 1.5px solid #e0e0e0;
+}
+
+/* CSS chi tiết sản phẩm BidSpirit */
+.product-detail-container {
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    padding: 0 10px;
+}
+
+.product-detail-card {
+    display: flex;
+    gap: 36px;
+    background: #232323;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #111a;
+    padding: 32px 28px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.product-images {
+    flex: 1;
+    min-width: 260px;
+    max-width: 350px;
+}
+
+.product-images #mainProductImg {
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #181818;
+}
+
+.product-thumbnails {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    margin-top: 12px;
+    padding-bottom: 10px;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+    scrollbar-color: #f0c14b #23272f;
+}
+
+.product-thumbnails::-webkit-scrollbar {
+    height: 8px;
+}
+
+.product-thumbnails::-webkit-scrollbar-track {
+    background: #23272f;
+    border-radius: 4px;
+}
+
+.product-thumbnails::-webkit-scrollbar-thumb {
+    background: #f0c14b;
+    border-radius: 4px;
+}
+
+.product-thumbnails::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
+}
+
+.product-thumbnails img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid #333;
+    transition: border 0.2s;
+    flex: 0 0 auto;
+}
+
+.product-thumbnails img:hover {
+    border: 2px solid #27ae60;
+}
+
+.product-info {
+    flex: 2;
+    min-width: 260px;
+}
+
+.product-info h2 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.product-info table {
+    width: 100%;
+    margin-bottom: 18px;
+    font-size: 16px;
+    color: #bbb;
+    text-align: left;
+}
+
+.product-info .desc {
+    color: #e0e0e0;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.product-info .product-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 18px 0 10px 0;
+    flex-wrap: wrap;
+}
+
+.btn-auction {
+    background: linear-gradient(90deg, #27ae60 60%, #1a355b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 28px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #222a;
+    transition: background 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-auction:hover {
+    background: linear-gradient(90deg, #1a355b 60%, #27ae60 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px #c8d6e5;
+}
+
+.btn-back {
+    background: #181818;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 10px 24px;
+    font-size: 1.08rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.btn-back:hover {
+    background: #27ae60;
+    color: #fff;
+    border: 1px solid #27ae60;
+}
+
+/* Phần hồ sơ người dùng */
+.profile {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.profile-card {
+    background-color: #222;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 2px solid #f0c14b;
+}
+
+.profile-card h3 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 10px;
+    height: auto;
+}
+
+.profile-card p {
+    color: #bbb;
+    margin: 5px 0;
+    font-size: 16px;
+    height: auto;
+}
+
+.profile-card p strong {
+    color: #e0e0e0;
+}
+
+.profile-links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.profile-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 15px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.profile-links a:hover {
+    background: #f0c14b;
+    color: #222;
+}
+
+.profile-card h4 {
+    font-size: 20px;
+    color: #fff;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.btn-kyc form button {
+    background-color: #ff6b6b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: #23272f;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-table th,
+.transaction-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+}
+
+.transaction-table th {
+    background-color: #333;
+    color: #fff;
+}
+
+.transaction-table td {
+    color: #bbb;
+}
+
+.favorite-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.favorite-item {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    min-width: 200px;
+    text-align: center;
+}
+
+.favorite-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.favorite-item h5 {
+    font-size: 16px;
+    color: #fff;
+    margin: 10px 0;
+}
+
+.btn-remove {
+    background-color: #ff6b6b;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-remove:hover {
+    background-color: #ff8787;
+}

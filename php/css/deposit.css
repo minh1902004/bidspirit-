@@ -1,0 +1,190 @@
+/* Deposit page styling */
+.deposit-container {
+    max-width: 420px;
+    margin: 80px auto;
+    background: #222;
+    border-radius: 10px;
+    padding: 32px 28px 24px 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    color: #e0e0e0;
+    text-align: center;
+}
+
+.deposit-container h2 {
+    color: #f0c14b;
+    font-size: 22px;
+    margin-bottom: 18px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.deposit-container p {
+    color: #e0e0e0;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.deposit-container p strong {
+    color: #f0c14b;
+    font-weight: 600;
+}
+
+.deposit-container h4 {
+    color: #f0c14b;
+    font-size: 18px;
+    margin: 24px 0 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.bank-info {
+    background: #23272f;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1.5px solid #333;
+    text-align: left;
+}
+
+.bank-info p {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.bank-info p b {
+    color: #f0c14b;
+}
+
+.deposit-form {
+    margin-bottom: 24px;
+}
+
+.deposit-form label {
+    display: block;
+    color: #e0e0e0;
+    font-size: 15px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.deposit-form input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1.5px solid #333;
+    background: #23272f;
+    color: #e0e0e0;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.deposit-form input[type="number"]:focus {
+    border: 1.5px solid #f0c14b;
+    box-shadow: 0 0 8px rgba(240, 193, 75, 0.3);
+}
+
+.deposit-form button {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(135deg, #f0c14b 0%, #ffd700 100%);
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.deposit-form button:hover {
+    background: linear-gradient(135deg, #ffd700 0%, #f0c14b 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(240, 193, 75, 0.4);
+}
+
+.success-message {
+    color: #4caf50;
+    background: #23272f;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    border: 1.5px solid #4caf50;
+}
+
+.qr-section img {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 8px;
+    margin: 12px auto;
+    display: block;
+}
+
+.qr-section p {
+    font-size: 15px;
+    color: #e0e0e0;
+    margin: 8px 0;
+}
+
+.qr-section p b {
+    color: #f0c14b;
+}
+
+.back-btn {
+    display: inline-block;
+    background: #f0c14b;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:hover {
+    background: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(240, 193, 75, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .deposit-container {
+        margin: 40px 10px;
+        padding: 24px 20px;
+    }
+
+    .deposit-container h2 {
+        font-size: 20px;
+    }
+
+    .deposit-container h4 {
+        font-size: 16px;
+    }
+
+    .deposit-form input[type="number"] {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .deposit-form button {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+
+    .qr-section img {
+        max-width: 180px;
+    }
+
+    .back-btn {
+        font-size: 15px;
+        padding: 8px 20px;
+    }
+}

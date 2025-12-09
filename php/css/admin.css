@@ -1,0 +1,508 @@
+/* Admin page specific styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #e0e0e0;
+    background-color: #181818;
+    background-image: url('../img/bg.jfif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.main-content {
+    max-width: 1200px; /* Constrain content width for PC */
+    margin: 0 auto; /* Center content horizontally */
+    padding: 20px;
+    flex: 1;
+    margin-top: 90px; /* Account for fixed header */
+}
+
+.admin-menu {
+    display: flex;
+    gap: 20px;
+    background: #23272f;
+    padding: 16px 30px;
+    border-bottom: 2px solid #444;
+}
+
+.admin-tab-btn {
+    background: #f0c14b;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #23272f;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-tab-btn.active,
+.admin-tab-btn:hover {
+    background: #4caf50;
+    color: #fff;
+}
+
+.admin-body {
+    background: #181818;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #eee;
+}
+
+.admin-section {
+    display: none;
+    padding: 30px 40px;
+    animation: fadeIn 0.3s;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.admin-title {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    color: #f0c14b;
+    letter-spacing: 1px;
+}
+
+.admin-filter-group {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.admin-filter-select {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    font-size: 16px;
+    background: #23272f;
+    color: #f0c14b;
+}
+
+.admin-section {
+    background: linear-gradient(120deg, #232526 0%, #414345 100%);
+    padding: 36px 28px;
+    border-radius: 18px;
+    margin-bottom: 44px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    border: 1.5px solid #2d2d37;
+}
+
+.admin-section h3 {
+    color: #f0c14b;
+    margin-bottom: 22px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.admin-title {
+    color: #fff;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.admin-create-auction-form {
+    background: #1e2229;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.admin-input {
+    padding: 12px 16px;
+    min-width: 200px;
+    border-radius: 8px;
+    border: 1.5px solid #3a3f4a;
+    background: #262a33;
+    color: #e0e0e0;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-input:focus {
+    border: 1.5px solid #f0c14b;
+    box-shadow: 0 0 12px rgba(240, 193, 75, 0.4);
+}
+
+.admin-assign-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    background: #1e2229;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    margin-top: 24px;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+    background: #23272f;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #0002;
+    margin-bottom: 30px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #444;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #333;
+    color: #f0c14b;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.admin-table td {
+    background: #222;
+    color: #eee;
+    font-size: 15px;
+}
+
+.admin-table tr:hover td {
+    background: #2e2e2e;
+}
+
+.admin-inline-form {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #f0c14b 0%, #ffd700 100%);
+    color: #222;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 3px 10px rgba(240, 193, 75, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #ffd700 0%, #f0c14b 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(240, 193, 75, 0.5);
+}
+
+.btn-assign {
+    background: linear-gradient(135deg, #2196f3 0%, #21cbf3 100%);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 3px 10px rgba(33, 150, 243, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-assign:hover {
+    background: linear-gradient(135deg, #21cbf3 0%, #2196f3 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(33, 150, 243, 0.5);
+}
+
+.btn-reject {
+    background: linear-gradient(135deg, #e53935 0%, #ff6b6b 100%);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 3px 10px rgba(229, 57, 53, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-reject:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #e53935 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(229, 57, 53, 0.5);
+}
+
+.no-data {
+    text-align: center;
+    color: #bbb;
+    font-style: italic;
+}
+
+.highlight {
+    color: #f0c14b;
+    font-weight: 600;
+}
+
+.warning {
+    color: #ffb300;
+    margin-top: 12px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.logout-section {
+    margin: 30px 40px;
+    text-align: right;
+}
+
+.btn-logout {
+    background: #e53935;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover {
+    background: #b71c1c;
+}
+
+/* Responsive adjustments */
+
+/* PC (≥1200px) */
+@media (min-width: 1200px) {
+    .main-content {
+        max-width: 1200px;
+        padding: 20px;
+    }
+
+    .admin-section {
+        padding: 36px 28px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 15px 18px;
+        font-size: 1rem;
+    }
+
+    .admin-create-auction-form,
+    .admin-assign-form {
+        flex-direction: row;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .admin-input {
+        min-width: 200px;
+        font-size: 16px;
+    }
+
+    .admin-title {
+        font-size: 32px;
+    }
+}
+
+/* Laptop (992px–1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .main-content {
+        max-width: 960px;
+        padding: 15px;
+        margin-top: 80px;
+    }
+
+    .admin-section {
+        padding: 28px 20px;
+        margin-bottom: 32px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+
+    .admin-create-auction-form,
+    .admin-assign-form {
+        flex-direction: row;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .admin-input {
+        min-width: 180px;
+        font-size: 15px;
+    }
+
+    .admin-title {
+        font-size: 28px;
+    }
+
+    .btn-login,
+    .btn-assign,
+    .btn-reject {
+        padding: 8px 16px;
+        font-size: 15px;
+    }
+}
+
+/* Tablet (768px–991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .main-content {
+        max-width: 720px;
+        padding: 12px;
+        margin-top: 70px;
+    }
+
+    .admin-section {
+        padding: 24px 16px;
+        margin-bottom: 28px;
+    }
+
+    .admin-table {
+        font-size: 0.9rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 12px;
+    }
+
+    .admin-create-auction-form,
+    .admin-assign-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .admin-input {
+        min-width: 100%;
+        font-size: 14px;
+    }
+
+    .admin-title {
+        font-size: 24px;
+    }
+
+    .btn-login,
+    .btn-assign,
+    .btn-reject {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    /* Make tables scrollable horizontally on tablets */
+    .admin-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Mobile (<768px) */
+@media (max-width: 767px) {
+    .main-content {
+        max-width: 100%;
+        padding: 10px;
+        margin-top: 60px;
+    }
+
+    .admin-section {
+        padding: 16px 12px;
+        margin-bottom: 20px;
+    }
+
+    .admin-table {
+        font-size: 0.85rem;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 8px 10px;
+    }
+
+    .admin-create-auction-form,
+    .admin-assign-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .admin-input {
+        min-width: 100%;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .admin-title {
+        font-size: 20px;
+    }
+
+    .admin-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .btn-login,
+    .btn-assign,
+    .btn-reject {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .btn-logout {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .admin-inline-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Stack buttons vertically in tables */
+    .admin-table .admin-inline-form button {
+        width: 100%;
+        text-align: center;
+    }
+}

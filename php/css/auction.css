@@ -1,0 +1,665 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #181818 0%, #23272f 100%);
+    color: #f0f0f0;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Container */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #23272f 0%, #2e333d 100%);
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 48px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav a {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav a:hover {
+    color: #f0c14b;
+    transform: translateY(-2px);
+}
+
+/* Auction Card (for auction_detail.php) */
+.auction-card {
+    max-width: 1280px;
+    margin: 48px auto;
+    padding: 40px;
+    background: #23272f;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.auction-card h3 {
+    color: #f0c14b;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.auction-card p {
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.auction-card hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #f0c14b, transparent);
+    margin: 30px 0;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+/* Error and No Products */
+.error-message, .no-products {
+    color: #ff6b6b;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 40px 0;
+}
+
+.no-products {
+    color: #e0e0e0;
+}
+
+/* Auction Timer */
+.auction-timer, .auction-room-timer {
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(45deg, #f0c14b, #ff9800);
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(240, 193, 75, 0.3);
+    display: inline-block;
+}
+
+.auction-timer.warning, .auction-room-timer.warning {
+    background: linear-gradient(45deg, #ff9800, #f0c14b);
+}
+
+.auction-timer.blink, .auction-room-timer.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.6; }
+}
+
+/* Auction Room Wrapper (for auction_room.php) */
+.auction-room-wrapper {
+    max-width: 1280px;
+    margin: 48px auto;
+    padding: 40px;
+    background: #23272f;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Auction Room Header */
+.auction-room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.auction-room-header h1 {
+    color: #f0c14b;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Section Title */
+.section-title, .auction-card h4 {
+    color: #f0c14b;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product Grid (shared for both pages) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+/* Auction Main Layout (for auction_room.php) */
+.auction-main-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 24px;
+    min-height: 80vh;
+    margin-bottom: 32px;
+}
+
+.panel {
+    background: #2e333d;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.left-panel {
+    border: 1px solid #f0c14b;
+}
+
+.middle-panel, .right-panel {
+    overflow-y: auto;
+}
+
+/* Current Product (for auction_room.php) */
+.product-details {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-details:hover {
+    transform: translateY(-5px);
+}
+
+.product-details img {
+    max-width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #f0c14b;
+}
+
+.product-details.live {
+    box-shadow: 0 0 10px #f0c14b;
+}
+
+.product-details h3 {
+    color: #f0c14b;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.product-details p {
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+/* Product List (for auction_room.php) */
+.products-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.product-item {
+    max-width: 260px;
+}
+
+.product-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #f0c14b;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auction-product-item {
+    background: #2e333d;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    min-width: 200px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auction-product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(240, 193, 75, 0.3);
+}
+
+.auction-product-item img {
+    max-width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #f0c14b;
+}
+
+.auction-product-item h3 {
+    color: #f0c14b;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.auction-product-item p {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    height: 48px;
+}
+
+.auction-product-item.live-product {
+    border: 2px solid #27ae60;
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+}
+
+/* Product Status */
+.product-status {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.product-status:contains('Live') {
+    color: #27ae60;
+    background: rgba(39, 174, 96, 0.1);
+}
+
+.product-status:contains('Upcoming') {
+    color: #f0c14b;
+    background: rgba(240, 193, 75, 0.1);
+}
+
+.product-status:contains('Ended') {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* Bidding Area (for auction_room.php) */
+.bidding-area {
+    padding: 24px;
+    border-top: 1px solid #f0c14b;
+}
+
+.bid-info p {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.bid-info span {
+    color: #f0c14b;
+    font-weight: 600;
+}
+
+.bid-input {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    align-items: center;
+}
+
+.bid-input input {
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #181818;
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    width: 260px;
+    transition: border-color 0.3s ease;
+}
+
+.bid-input input:focus {
+    border-color: #f0c14b;
+    outline: none;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(240, 193, 75, 0.4);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #f0c14b 50%, #ff9800 100%);
+    color: #23272f;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #ff9800 50%, #f0c14b 100%);
+    color: #fff;
+}
+
+.btn-lantern {
+    background: #e74c3c;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-lantern:hover {
+    background: #c0392b;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+}
+
+.btn-lantern::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-lantern:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+.btn-follow {
+    background: #27ae60;
+    color: #fff;
+}
+
+.btn-follow:hover {
+    background: #219653;
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #f0c14b;
+    border: 2px solid #f0c14b;
+}
+
+.btn-secondary:hover {
+    background: #f0c14b;
+    color: #23272f;
+}
+
+/* Chat Area (for auction_room.php) */
+.auction-room-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #181818;
+    border-radius: 10px;
+    border: 1px solid #444;
+    flex: 1;
+}
+
+.chat-message {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.2s ease;
+}
+
+.chat-message:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.message-fade-in {
+    animation: messageFadeIn 0.3s ease-in;
+}
+
+@keyframes messageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-user {
+    color: #f0c14b;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.chat-text {
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+.chat-time {
+    color: #999;
+    font-size: 0.9rem;
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #181818;
+    color: #f0f0f0;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+}
+
+.chat-input input:focus {
+    border-color: #f0c14b;
+    outline: none;
+}
+
+.chat-login {
+    color: #f0c14b;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.chat-login a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.chat-login a:hover {
+    text-decoration: underline;
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(90deg, #23272f 0%, #2e333d 100%);
+    padding: 32px 0;
+    text-align: center;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #f0f0f0;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #f0c14b;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .auction-room-wrapper, .auction-card {
+        padding: 24px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .auction-main-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        min-height: auto;
+        gap: 16px;
+    }
+    .left-panel, .middle-panel, .right-panel {
+        grid-column: 1 / 2;
+    }
+    .left-panel {
+        order: 1;
+    }
+    .middle-panel {
+        order: 2;
+    }
+    .right-panel {
+        order: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .auction-room-wrapper, .auction-card {
+        padding: 16px;
+        margin: 24px auto;
+    }
+    .auction-room-header, .auction-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .auction-room-header h1, .auction-card h3 {
+        font-size: 2rem;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    .bid-input input, .chat-input input {
+        width: 100%;
+    }
+    .product-details img {
+        max-width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auction-room-header h1, .auction-card h3 {
+        font-size: 1.6rem;
+    }
+    .auction-room-timer, .auction-timer {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+    .section-title, .auction-card h4 {
+        font-size: 1.4rem;
+    }
+    .product-details img, .auction-product-item img {
+        max-width: 120px;
+        height: 120px;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    .bid-input input, .chat-input input {
+        font-size: 1rem;
+        width: 100%;
+    }
+}
